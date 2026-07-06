@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      MUH-GPT — Chat com IA, imagens e código
+    </title>
+    <meta name="description" content="MUH-GPT — assistente de chat com IA. Converse, gere imagens e código com modelos avançados, grátis e em tempo real." />
+    <link rel="canonical" href="https://muhgpt.com/" />
+    <meta name="theme-color" content="#0A0A0A" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://muhgpt.com/" />
+    <meta property="og:title" content="MUH-GPT" />
+    <meta property="og:description" content="Assistente de chat com IA — converse, gere imagens e código grátis e em tempo real." />
+    <meta property="og:image" content="https://muhgpt.com/start.png" />
+    <meta property="og:site_name" content="MUH-GPT" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MUH-GPT" />
+    <meta name="twitter:description" content="Assistente de chat com IA — converse, gere imagens e código grátis e em tempo real." />
+    <meta name="twitter:image" content="https://muhgpt.com/start.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" type="image/png" href="start.png" />
+    <link rel="apple-touch-icon" href="start.png" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Cairo:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <link id="themeStylesheet" rel="stylesheet" href="themes/default.css" />
+    <link rel="stylesheet" href="themes/liquid-glass.css" />
+    <link rel="stylesheet" href="styles.css?v=20260625" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer="">
+    </script>
+    <script src="https://assets.lemonsqueezy.com/lemon.js" defer="">
+    </script>
+  </head>
+  <body>
+    <div class="bg-particles" id="particles">
+    </div>
+    <div class="chatgpt-app-container">
+      <aside class="chatgpt-sidebar" id="chatgptSidebar">
+        <div class="sidebar-resize-handle" id="sidebarResizeHandle">
+        </div>
+        <div class="chatgpt-sidebar-header">
+          <button class="chatgpt-new-chat-btn" id="newChatBtn">
+            <i class="fas fa-edit"></i>
+            <span data-i18n="nav.newChat">            Novo chat
+</span>
+          </button>
+          <button class="chatgpt-sidebar-close-btn" id="desktopSidebarClose" data-i18n-title="nav.closeSidebar" title="Fechar barra lateral">
+            <i class="fas fa-columns"></i>
+          </button>
+        </div>
+        <nav class="chatgpt-sidebar-nav">
+          <a href="#" class="chatgpt-nav-item nav-images" id="navImagesBtn">          <i class="fas fa-palette"></i>
+          <span data-i18n="nav.images">          Imagens
+</span>
+          <span class="chatgpt-badge badge-pro" data-i18n="nav.badgePro">          PRO
+</span>
+</a>
+          <a href="#" class="chatgpt-nav-item nav-osint">          <i class="fas fa-network-wired"></i>
+          <span data-i18n="nav.osint">          OSINT
+</span>
+          <span class="chatgpt-badge badge-pro" data-i18n="nav.badgePro">          PRO
+</span>
+</a>
+          <a href="#" class="chatgpt-nav-item nav-worm">          <i class="fas fa-bug"></i>
+          <span data-i18n="nav.worm">          Worm Agent
+</span>
+          <span class="chatgpt-badge badge-pro" data-i18n="nav.badgePro">          PRO
+</span>
+</a>
+          <a href="#" class="chatgpt-nav-item nav-codex" id="navCodexBtn">          <i class="fas fa-code"></i>
+          <span data-i18n="nav.codex">          Codex Web
+</span>
+          <span class="chatgpt-badge badge-pro" data-i18n="nav.badgePro">          PRO
+</span>
+</a>
+        </nav>
+        <div class="chatgpt-sidebar-divider">
+        </div>
+        <div class="chatgpt-sidebar-chats">
+          <div class="chats-list-container">
+          </div>
+        </div>
+        <div class="chatgpt-sidebar-footer">
+          <button type="button" class="chatgpt-login-cta" id="loginCtaBtn" hidden="">
+            <i class="fas fa-sign-in-alt"></i>
+            <span data-i18n="nav.login">            Fazer login
+</span>
+          </button>
+          <div class="chatgpt-user-profile" id="userMenuBtn" hidden="">
+            <div class="chatgpt-user-avatar">
+              <i class="fas fa-user-secret"></i>
+            </div>
+            <div class="chatgpt-user-info">
+              <span class="chatgpt-user-name" id="userNameLabel">              —
+</span>
+              <span class="chatgpt-user-plan" id="userPlanLabel">              free
+</span>
+            </div>
+            <i class="fas fa-ellipsis-h chatgpt-user-menu-icon"></i>
+          </div>
+          <div class="dropdown-menu" id="userDropdownMenu">
+            <a href="#" class="dropdown-item" data-action="account">            <i class="fas fa-info-circle"></i>
+            <span data-i18n="menu.account">            Conta
+</span>
+</a>
+            <a href="#" class="dropdown-item" data-action="subscription">            <i class="fas fa-crown"></i>
+            <span data-i18n="menu.subscription">            Assinatura
+</span>
+</a>
+            <a href="#" class="dropdown-item" data-action="api">            <i class="fas fa-code"></i>
+            <span data-i18n="menu.api">            API
+</span>
+</a>
+            <div class="dropdown-divider">
+            </div>
+            <a href="/about/api/" target="_blank" rel="noopener" class="dropdown-item" data-action="docs">            <i class="fas fa-book"></i>
+            <span data-i18n="menu.docs">            API Docs
+</span>
+</a>
+            <a href="/about/support/" target="_blank" rel="noopener" class="dropdown-item" data-action="support">            <i class="fas fa-headset"></i>
+            <span data-i18n="menu.support">            Suporte
+</span>
+</a>
+            <a href="/about/" target="_blank" rel="noopener" class="dropdown-item" data-action="about">            <i class="fas fa-circle-info"></i>
+            <span data-i18n="menu.about">            Sobre
+</span>
+</a>
+            <div class="dropdown-divider">
+            </div>
+            <a href="#" class="dropdown-item" data-action="settings">            <i class="fas fa-cog"></i>
+            <span data-i18n="menu.settings">            Configurações
+</span>
+</a>
+            <a href="#" class="dropdown-item logout-item" data-action="logout">            <i class="fas fa-sign-out-alt"></i>
+            <span data-i18n="menu.logout">            Sair
+</span>
+</a>
+          </div>
+        </div>
+      </aside>
+      <main class="chatgpt-main">
+        <button class="chatgpt-desktop-toggle" id="desktopSidebarOpen" data-i18n-title="nav.openSidebar" title="Abrir barra lateral">
+          <i class="fas fa-columns"></i>
+        </button>
+        <header class="chatgpt-topbar">
+          <div class="topbar-left">
+            <button class="topbar-icon-btn" id="mobileSidebarToggle" aria-label="Menu">
+              <i class="fas fa-bars"></i>
+            </button>
+            <div class="topbar-brand">
+              <div class="topbar-logo">
+                <img src="start.png" alt="MUH-GPT" onerror="this.style.display=&#39;none&#39;;this.nextElementSibling.style.display=&#39;flex&#39;" />
+                <span class="topbar-logo-fallback" style="display:none">                MG
+</span>
+              </div>
+              <span class="topbar-brand-name">              MUH-GPT
+</span>
+              <span class="topbar-brand-badge">              Pro
+</span>
+            </div>
+            <select id="chatModelSelect" class="topbar-model-select" aria-label="Model" style="display:none">
+            </select>
+          </div>
+          <div class="topbar-right">
+            <button type="button" class="topbar-upgrade-btn" id="upgradeBtn">
+              <i class="fas fa-crown"></i>
+              <span data-i18n="header.upgrade">              Upgrade
+</span>
+            </button>
+            <button class="topbar-icon-btn" id="shareBtn" data-i18n-title="header.share" title="Share">
+              <i class="fas fa-share-nodes"></i>
+            </button>
+            <button class="topbar-icon-btn" id="settingsBtn" data-i18n-title="header.settings" title="Settings">
+              <i class="fas fa-sliders"></i>
+            </button>
+          </div>
+        </header>
+        <div class="chatgpt-chat-area" id="chatArea">
+          <div class="chatgpt-welcome" id="welcomeScreen">
+            <div class="chatgpt-logo">
+              <div class="logo-glow">
+              </div>
+              <div class="logo-mark">
+                <img src="start.png" alt="MUH-GPT" onerror="this.style.display=&#39;none&#39;;this.parentNode.childNodes[0].nodeValue=&#39;MG&#39;" />
+              </div>
+            </div>
+            <h1 class="chatgpt-welcome-title" data-i18n="welcome.greeting">
+              Como posso ajudar?
+            </h1>
+          </div>
+        </div>
+        <button type="button" class="scroll-to-bottom-btn" id="scrollToBottomBtn" data-i18n-title="actions.scrollDown" title="Scroll to bottom" aria-label="Scroll to bottom">
+          <i class="fas fa-arrow-down"></i>
+        </button>
+        <div class="chatgpt-input-container">
+          <div class="chatgpt-input-wrapper">
+            <div class="chatgpt-message-counter">
+              <span class="chatgpt-counter-text"></span>
+            </div>
+            <!-- Skills slash menu (type "/" to open) -->
+            <div class="slash-menu" id="slashMenu" hidden="">
+            </div>
+            <!-- Active skill chip -->
+            <div class="skill-chip-bar" id="skillChipBar" hidden="">
+              <span class="skill-chip" id="skillChip">              <span id="skillChipLabel"></span>
+              <button type="button" id="skillChipClear" title="Remove skill">
+                <i class="fas fa-times"></i>
+              </button>
+</span>
+            </div>
+            <div class="image-mode-bar" id="imageModeBar" hidden="">
+              <i class="fas fa-palette image-mode-icon"></i>
+              <span class="image-mode-label" data-i18n="image.modeLabel">              Image Generation
+</span>
+              <span class="image-mode-hint" data-i18n="image.modeHint">              Describe the image you want to create
+</span>
+              <button type="button" class="image-mode-exit" id="imageModeClose" data-i18n-title="actions.close" title="Exit">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+            <div class="attachment-previews" id="attachmentPreviews">
+            </div>
+            <div class="chatgpt-input-inner">
+              <div class="attach-wrap">
+                <button type="button" class="chatgpt-attach-btn" id="attachBtn" data-i18n-title="input.attach" title="Adicionar anexo" aria-haspopup="true" aria-expanded="false">
+                  <i class="fas fa-plus"></i>
+                </button>
+                <div class="chatgpt-upload-menu" id="uploadMenu" role="menu">
+                  <button type="button" class="upload-menu-item" data-action="photos" role="menuitem">
+                    <i class="fas fa-image"></i>
+                    <span data-i18n="input.upload.photos">                    Fotos
+</span>
+                  </button>
+                  <button type="button" class="upload-menu-item" data-action="camera" role="menuitem">
+                    <i class="fas fa-camera"></i>
+                    <span data-i18n="input.upload.camera">                    Câmera
+</span>
+                  </button>
+                  <button type="button" class="upload-menu-item" data-action="image" role="menuitem">
+                    <i class="fas fa-palette"></i>
+                    <span data-i18n="input.upload.image">                    Gerar imagem
+</span>
+                  </button>
+                  <button type="button" class="upload-menu-item" data-action="files" role="menuitem">
+                    <i class="fas fa-file-alt"></i>
+                    <span data-i18n="input.upload.files">                    Arquivos
+</span>
+                  </button>
+                </div>
+                <input type="file" id="hiddenFileInput" multiple="" hidden="" />
+              </div>
+              <button type="button" class="chatgpt-attach-btn" id="webSearchBtn" data-i18n-title="input.webSearch" title="Pesquisa na web">
+                <i class="fas fa-globe"></i>
+              </button>
+              <button type="button" class="chatgpt-attach-btn" id="voiceBtn" data-i18n-title="input.voice" title="Gravar áudio">
+                <i class="fas fa-microphone"></i>
+              </button>
+              <textarea id="messageInput" class="chatgpt-textarea" data-i18n-placeholder="input.placeholder" placeholder="Mensagem MUH-GPT" rows="1">
+              </textarea>
+              <button id="sendBtn" class="chatgpt-send-btn" disabled="">
+                <i class="fas fa-arrow-up"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+      <div class="chatgpt-sidebar-overlay" id="sidebarOverlay">
+      </div>
+    </div>
+    <div class="upgrade-premium-modal" id="upgradePremiumModal">
+      <div class="upgrade-modal-overlay" id="upgradeModalOverlay">
+      </div>
+      <div class="upgrade-modal-container">
+        <button type="button" class="upgrade-modal-close" id="upgradeModalClose" data-i18n-title="actions.close" title="Fechar">
+          <i class="fas fa-times"></i>
+        </button>
+        <div class="pro-hero">
+          <div class="pro-hero-glow">
+          </div>
+          <div class="pro-hero-icon">
+            <i class="fas fa-crown"></i>
+          </div>
+          <h2 class="pro-hero-title">
+            <span data-i18n="pro.title">            Desbloqueie
+</span>
+            <span data-i18n="pro.titleAccent">            Pro
+</span>
+          </h2>
+          <p class="pro-hero-desc" data-i18n="pro.subtitle">
+            Acesso ilimitado a todos os recursos premium
+          </p>
+        </div>
+        <div class="pro-features">
+          <div class="pro-feat">
+            <div class="pro-feat-icon">
+              <i class="fas fa-infinity"></i>
+            </div>
+            <div class="pro-feat-text">
+              <strong data-i18n="pro.feat.messagesTitle">              Mensagens ilimitadas
+</strong>
+              <span data-i18n="pro.feat.messagesDesc">              Sem limites diários
+</span>
+            </div>
+          </div>
+          <div class="pro-feat">
+            <div class="pro-feat-icon feat-yellow">
+              <i class="fas fa-bolt"></i>
+            </div>
+            <div class="pro-feat-text">
+              <strong data-i18n="pro.feat.fasterTitle">              6× mais rápido
+</strong>
+              <span data-i18n="pro.feat.fasterDesc">              Fila de processamento prioritária
+</span>
+            </div>
+          </div>
+          <div class="pro-feat">
+            <div class="pro-feat-icon feat-purple">
+              <i class="fas fa-palette"></i>
+            </div>
+            <div class="pro-feat-text">
+              <strong data-i18n="pro.feat.studioTitle">              Modo Studio
+</strong>
+              <span data-i18n="pro.feat.studioDesc">              Crie e edite imagens pro
+</span>
+            </div>
+          </div>
+          <div class="pro-feat">
+            <div class="pro-feat-icon feat-blue">
+              <i class="fas fa-file-upload"></i>
+            </div>
+            <div class="pro-feat-text">
+              <strong data-i18n="pro.feat.fileTitle">              File Master
+</strong>
+              <span data-i18n="pro.feat.fileDesc">              Envie, analise e edite arquivos
+</span>
+            </div>
+          </div>
+          <div class="pro-feat">
+            <div class="pro-feat-icon feat-orange">
+              <i class="fas fa-image"></i>
+            </div>
+            <div class="pro-feat-text">
+              <strong data-i18n="pro.feat.imageTitle">              Análise de imagem
+</strong>
+              <span data-i18n="pro.feat.imageDesc">              Edição de imagem por IA
+</span>
+            </div>
+          </div>
+          <div class="pro-feat">
+            <div class="pro-feat-icon feat-cyan">
+              <i class="fas fa-user-secret"></i>
+            </div>
+            <div class="pro-feat-text">
+              <strong data-i18n="pro.feat.osintTitle">              Ferramentas OSINT
+</strong>
+              <span data-i18n="pro.feat.osintDesc">              Suite de inteligência
+</span>
+            </div>
+          </div>
+          <div class="pro-feat">
+            <div class="pro-feat-icon feat-green">
+              <i class="fas fa-bug"></i>
+            </div>
+            <div class="pro-feat-text">
+              <strong data-i18n="pro.feat.wormTitle">              Worm Agent
+</strong>
+              <span data-i18n="pro.feat.wormDesc">              Agente de código autônomo
+</span>
+            </div>
+          </div>
+          <div class="pro-feat">
+            <div class="pro-feat-icon feat-pink">
+              <i class="fas fa-microphone"></i>
+            </div>
+            <div class="pro-feat-text">
+              <strong data-i18n="pro.feat.voiceTitle">              Voice Connect
+</strong>
+              <span data-i18n="pro.feat.voiceDesc">              Mensagens de voz inteligentes
+</span>
+            </div>
+          </div>
+        </div>
+        <p class="pro-choose-label" data-i18n="pro.chooseLabel">
+          Escolha seu plano
+        </p>
+        <div class="pro-plans">
+          <label class="pro-plan">
+            <input type="radio" name="proPlan" value="14" checked="" />
+            <div class="pro-plan-inner">
+              <span class="pro-plan-tag popular" data-i18n="pro.tagPopular">              POPULAR
+</span>
+              <div class="pro-plan-price">
+                $0
+              </div>
+              <div class="pro-plan-period">
+                14
+                <span data-i18n="pro.days">                dias
+</span>
+              </div>
+              <div class="pro-plan-tokens">
+                7M
+                <span data-i18n="pro.tokensSuffix">                tokens
+</span>
+              </div>
+            </div>
+          </label>
+          <label class="pro-plan">
+            <input type="radio" name="proPlan" value="30" />
+            <div class="pro-plan-inner">
+              <span class="pro-plan-tag save">              -7%
+</span>
+              <div class="pro-plan-price">
+                $0
+              </div>
+              <div class="pro-plan-period">
+                30
+                <span data-i18n="pro.days">                dias
+</span>
+              </div>
+              <div class="pro-plan-tokens">
+                15M
+                <span data-i18n="pro.tokensSuffix">                tokens
+</span>
+              </div>
+            </div>
+          </label>
+          <label class="pro-plan">
+            <input type="radio" name="proPlan" value="90" />
+            <div class="pro-plan-inner">
+              <span class="pro-plan-tag save">              -7%
+</span>
+              <div class="pro-plan-price">
+                $0
+              </div>
+              <div class="pro-plan-period">
+                90
+                <span data-i18n="pro.days">                dias
+</span>
+              </div>
+              <div class="pro-plan-tokens">
+                45M
+                <span data-i18n="pro.tokensSuffix">                tokens
+</span>
+              </div>
+            </div>
+          </label>
+          <label class="pro-plan">
+            <input type="radio" name="proPlan" value="180" />
+            <div class="pro-plan-inner">
+              <span class="pro-
